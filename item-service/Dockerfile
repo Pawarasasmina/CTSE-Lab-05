@@ -1,12 +1,4 @@
-FROM node:20-alpine
-
+FROM eclipse-temurin:17-jdk-alpine
 WORKDIR /app
-
-COPY package*.json ./
-RUN npm install --production
-
-COPY . .
-
-EXPOSE 8081
-
-CMD ["node", "index.js"]
+COPY target/*.jar app.jar
+ENTRYPOINT ["java","-jar","app.jar"]

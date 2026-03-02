@@ -1,22 +1,25 @@
 server:
-  address: 0.0.0.0
   port: 8080
 
 spring:
   application:
     name: api-gateway
   cloud:
+    compatibility-verifier:
+      enabled: false
     gateway:
       routes:
-        - id: item-service-route
+        - id: item-service
           uri: http://item-service:8081
           predicates:
             - Path=/items/**
-        - id: order-service-route
+
+        - id: order-service
           uri: http://order-service:8082
           predicates:
             - Path=/orders/**
-        - id: payment-service-route
+
+        - id: payment-service
           uri: http://payment-service:8083
           predicates:
             - Path=/payments/**
